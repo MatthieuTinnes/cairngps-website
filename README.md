@@ -17,9 +17,10 @@ index.html          Redirects to /fr/ or /en/ (remembered choice, otherwise the 
 fr/index.html       French page
 en/index.html       English page
 404.html            Not found page (bilingual)
+privacy/index.html  Privacy policy at /privacy/: one bilingual page, English (#en) then French (#fr)
 favicon.ico         48 and 32 px favicon, requested at the root by browsers and crawlers
 robots.txt          Allows everything and points to the sitemap
-sitemap.xml         Both pages with their hreflang alternates and screenshots
+sitemap.xml         Both pages with their hreflang alternates and screenshots, plus /privacy/
 site.webmanifest    Name, colours, icons and links to the store listings
 assets/css/         styles.css
 assets/js/          globe.js (3D globe in the hero), site.js (remembers the language)
@@ -41,6 +42,24 @@ Changes to the globe in the app should be carried over here.
 Screenshots come from the app (1080 × 2400, unframed), resized to 600 and 900 px wide JPEGs
 (quality ~86) for the `srcset`: `assets/img/screens/<lang>/<n>-600.jpg` and `<n>-900.jpg`, in
 this order: Position, Satellites, 3D globe, Achievements, Track detail, Compass, Logbook.
+
+## Analytics events
+
+Clicks on the download and source code links are tracked with Umami's declarative attributes: a
+`data-umami-event` name and a `data-umami-event-location` property on the `<a>`. No JavaScript is
+involved, and the links work normally without the tracker.
+
+| Target | `data-umami-event` | `data-umami-event-location` |
+|---|---|---|
+| Google Play | `download-google-play` | `hero` / `download` |
+| F-Droid | `download-fdroid` | `hero` / `download` |
+| GitHub APK | `download-apk` | `hero` / `download` |
+| Source code | `source-code` | `footer` |
+
+To track a new link, add both attributes in `fr/index.html` **and** `en/index.html`: one event
+name per target (50 characters max), and `location` for where the link sits. There is no language
+property: the page URL (`/fr/` or `/en/`) already tells. Privacy, Natural Earth, navigation and
+language switch links are not tracked.
 
 ## SEO
 
@@ -92,7 +111,7 @@ docker compose up --build
 Then open <http://localhost:8080>.
 
 Whenever `styles.css`, `globe.js` or `site.js` changes, bump the `?v=` parameter of the
-matching tags in `fr/index.html`, `en/index.html` (and `404.html` for the stylesheet) so
+matching tags in `fr/index.html`, `en/index.html` (and `404.html` and `privacy/index.html` for the stylesheet) so
 browsers fetch the new version.
 
 ## License and credits
