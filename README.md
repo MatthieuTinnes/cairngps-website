@@ -86,22 +86,6 @@ Then open <http://localhost:8000>.
 
 ## Deployment
 
-The site is served with Docker (nginx) behind Traefik, on `cairngps.matthieu.app`.
-
-Every commit on `main` triggers `.github/workflows/deploy.yml`: the image is built and pushed
-to GHCR (`ghcr.io/matthieutinnes/cairngps-website`, tags `latest` and `main-<sha>`), then CI
-calls the signed webhook of the Komodo stack `cairngps-website`, which fetches
-`deploy/docker-compose.yml` from `main`, pulls the image and restarts the container. No version
-tag, no preprod.
-
-GitHub secrets expected in the `prod` environment: `KOMODO_HOST`, `KOMODO_WEBHOOK_SECRET`
-(and, optionally, `GOTIFY_HOST` / `GOTIFY_TOKEN` for the notification). The Komodo stack is
-configured outside this repository; its variables are documented in `deploy/.env.example`.
-
-To redeploy without a new commit, or for the very first deployment: run the "Build & Deploy"
-workflow manually (Actions → Run workflow). To roll back to a previous build: set
-`IMAGE_TAG=main-<sha>` in the Komodo stack environment, then Deploy.
-
 Local preview of the production build:
 
 ```bash
